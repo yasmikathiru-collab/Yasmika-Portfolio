@@ -1,7 +1,10 @@
 import { BackgroundEffects } from "@/components/background-effects";
+import { CustomCursor } from "@/components/custom-cursor";
 import { MouseGlow } from "@/components/mouse-glow";
 import { PageTransition } from "@/components/page-transition";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteHeader } from "@/components/site-header";
+import { SmoothScroller } from "@/components/smooth-scroller";
 import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
 import { Experience } from "@/components/sections/experience";
@@ -46,7 +49,10 @@ export default function Home() {
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
+      <SmoothScroller />
+      <ScrollProgress />
       <BackgroundEffects />
+      <CustomCursor />
       <MouseGlow />
       <SiteHeader />
       <PageTransition>

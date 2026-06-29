@@ -8,6 +8,7 @@ import {
   MapPin,
   Send,
 } from "lucide-react";
+import { motion } from "framer-motion";
 import { FormEvent, useState } from "react";
 
 import { AnimatedSection } from "@/components/animated-section";
@@ -73,7 +74,13 @@ export function Contact() {
         />
 
         <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="rounded-lg border border-white/80 bg-white/74 p-6 shadow-glass backdrop-blur-2xl sm:p-8">
+          <motion.div
+            className="premium-card rounded-lg p-6 sm:p-8"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
             <h3 className="text-2xl font-semibold text-ink">
               Contact details
             </h3>
@@ -83,16 +90,20 @@ export function Contact() {
             </p>
 
             <div className="mt-8 space-y-3">
-              {contactLinks.map(({ label, value, href, Icon }) => (
-                <a
+              {contactLinks.map(({ label, value, href, Icon }, index) => (
+                <motion.a
                   key={label}
                   href={href}
                   target={href.startsWith("http") ? "_blank" : undefined}
                   rel={href.startsWith("http") ? "noreferrer" : undefined}
-                  className="flex items-center gap-4 rounded-lg border border-slate-200/80 bg-white/70 p-4 transition hover:-translate-y-0.5 hover:border-indigo-accent/30 hover:shadow-soft"
+                  className="group flex items-center gap-4 rounded-lg border border-slate-200/80 bg-white/70 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-indigo-accent/30 hover:bg-white hover:shadow-soft"
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{ delay: index * 0.05, duration: 0.42 }}
                 >
-                  <span className="grid size-11 flex-none place-items-center rounded-full bg-indigo-accent/10 text-indigo-accent">
-                    <Icon className="size-5" />
+                  <span className="grid size-11 flex-none place-items-center rounded-full bg-indigo-accent/10 text-indigo-accent transition duration-300 group-hover:bg-indigo-accent group-hover:text-white">
+                    <Icon className="size-5 transition duration-300 group-hover:scale-110" />
                   </span>
                   <span className="min-w-0">
                     <span className="block text-sm font-semibold text-ink">
@@ -102,7 +113,7 @@ export function Contact() {
                       {value}
                     </span>
                   </span>
-                </a>
+                </motion.a>
               ))}
             </div>
 
@@ -114,11 +125,15 @@ export function Contact() {
                 </a>
               </Button>
             </MagneticButton>
-          </div>
+          </motion.div>
 
-          <form
+          <motion.form
             onSubmit={handleSubmit}
-            className="rounded-lg border border-white/80 bg-white/74 p-6 shadow-glass backdrop-blur-2xl sm:p-8"
+            className="premium-card rounded-lg p-6 sm:p-8"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ delay: 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="space-y-2 text-sm font-semibold text-slate-700">
@@ -153,7 +168,7 @@ export function Contact() {
                 {status}
               </p>
             </div>
-          </form>
+          </motion.form>
         </div>
       </div>
     </AnimatedSection>

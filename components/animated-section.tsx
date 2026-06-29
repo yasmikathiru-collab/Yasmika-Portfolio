@@ -31,10 +31,15 @@ export function AnimatedSection({
     <motion.section
       id={id}
       className={cn("relative scroll-mt-24 py-16 sm:py-20", className)}
-      initial={{ opacity: reduceMotion ? 1 : 0, ...initial }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      initial={{
+        opacity: reduceMotion ? 1 : 0,
+        scale: reduceMotion ? 1 : 0.985,
+        filter: reduceMotion ? "none" : "blur(6px)",
+        ...initial,
+      }}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.18 }}
-      transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.section>

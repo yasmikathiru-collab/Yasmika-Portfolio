@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { Brain, CheckCircle2, Workflow } from "lucide-react";
 
 import { AnimatedSection } from "@/components/animated-section";
@@ -7,17 +10,17 @@ import { aboutHighlights } from "@/data/portfolio";
 const focusAreas = [
   {
     title: "Artificial Intelligence",
-    detail: "Building intelligent systems that connect models, workflows, and real product constraints.",
+    detail: "Building useful AI systems with clear product value.",
     Icon: Brain,
   },
   {
     title: "Automation",
-    detail: "Designing AI-assisted pipelines that reduce repetitive work and improve operational speed.",
+    detail: "Creating workflows that reduce repetitive work.",
     Icon: Workflow,
   },
   {
     title: "Problem Solving",
-    detail: "Turning real industrial problems into practical, maintainable software solutions.",
+    detail: "Turning real problems into maintainable software.",
     Icon: CheckCircle2,
   },
 ];
@@ -28,44 +31,57 @@ export function About() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="About"
-          title="AI systems with practical engineering judgment."
-          description="I work at the intersection of artificial intelligence, computer vision, machine learning, automation, backend engineering, and product-focused problem solving."
+          title="AI systems built for real use."
+          description="I focus on AI, automation, computer vision, and full-stack engineering."
         />
 
         <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="rounded-lg border border-white/80 bg-white/72 p-6 shadow-glass backdrop-blur-2xl sm:p-8">
+          <motion.div
+            className="premium-card rounded-lg p-6 sm:p-8"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.28 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
             <p className="text-lg leading-9 text-slate-700">
-              I am a motivated Artificial Intelligence and Data Science student
-              passionate about addressing real-world challenges through
-              intelligent systems and data-driven insights. My work is focused
-              on production-ready AI systems, not just experimental notebooks:
-              computer vision pipelines, agentic AI workflows, automation
-              systems, REST API integrations, and deployable ML applications.
+              I build practical AI and full-stack solutions for real-world
+              problems, with a focus on computer vision, agentic AI, automation,
+              REST APIs, and deployable ML applications.
             </p>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              {aboutHighlights.map((item) => (
-                <div
+              {aboutHighlights.map((item, index) => (
+                <motion.div
                   key={item}
-                  className="flex gap-3 rounded-lg border border-slate-200/80 bg-white/70 p-4"
+                  className="flex gap-3 rounded-lg border border-slate-200/80 bg-white/70 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-indigo-accent/20 hover:bg-white"
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{ delay: index * 0.04, duration: 0.45 }}
                 >
                   <CheckCircle2 className="mt-0.5 size-5 flex-none text-emerald-500" />
                   <p className="text-sm leading-6 text-slate-600">{item}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
-            {focusAreas.map(({ title, detail, Icon }) => (
-              <div
+            {focusAreas.map(({ title, detail, Icon }, index) => (
+              <motion.div
                 key={title}
-                className="rounded-lg border border-white/80 bg-white/68 p-5 shadow-soft backdrop-blur-xl"
+                className="premium-card group rounded-lg p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lift"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ delay: index * 0.07, duration: 0.5 }}
               >
-                <Icon className="mb-4 size-6 text-indigo-accent" />
+                <span className="mb-4 grid size-11 place-items-center rounded-full bg-indigo-accent/10 text-indigo-accent transition duration-300 group-hover:bg-indigo-accent group-hover:text-white">
+                  <Icon className="size-5 transition duration-300 group-hover:scale-110" />
+                </span>
                 <h3 className="text-base font-semibold text-ink">{title}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted">{detail}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

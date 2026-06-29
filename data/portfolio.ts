@@ -11,7 +11,9 @@ export const navItems = [
   { label: "Home", href: "#home" },
   { label: "About Me", href: "#about" },
   { label: "Skills", href: "#skills" },
+  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export const designations = [
@@ -29,31 +31,10 @@ export const heroStats = [
 ];
 
 export const aboutHighlights = [
-  "Production-minded AI systems over one-off experimental notebooks.",
-  "Computer vision workflows for real-time monitoring and automation.",
-  "Agentic AI, RAG, voice agents, and workflow automation for business use cases.",
-  "Backend engineering with REST APIs, databases, clean integration, and deployment focus.",
-];
-
-export const education = [
-  {
-    degree: "B.Tech - Artificial Intelligence and Data Science",
-    school: "Dr. N.G.P. Institute of Technology, Coimbatore",
-    period: "2023 - 2027",
-    score: "CGPA: 8.26 (Till Date)",
-  },
-  {
-    degree: "Higher Secondary Certificate (HSC) - CBSE",
-    school: "A.K.R. Academy, Tirupur",
-    period: "2023",
-    score: "Score: 85.0%",
-  },
-  {
-    degree: "Secondary School Certificate (SSLC) - CBSE",
-    school: "A.K.R. Academy, Tirupur",
-    period: "2021",
-    score: "Score: 93.4%",
-  },
+  "Production-ready AI and automation workflows.",
+  "Computer vision for monitoring and real-time analysis.",
+  "Agentic AI, RAG, voice agents, and workflow automation.",
+  "REST APIs, databases, integrations, and deployment.",
 ];
 
 export const skillCategories = [
