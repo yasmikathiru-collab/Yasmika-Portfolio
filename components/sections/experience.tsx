@@ -1,83 +1,80 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BriefcaseBusiness, MapPin } from "lucide-react";
-
+import { BriefcaseBusiness } from "lucide-react";
+import { experiences } from "@/data/portfolio";
 import { AnimatedSection } from "@/components/animated-section";
 import { SectionHeading } from "@/components/section-heading";
-import { Badge } from "@/components/ui/badge";
-import { experiences } from "@/data/portfolio";
 
 export function Experience() {
   return (
-    <AnimatedSection id="experience" direction="right">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Experience"
-          title="Internship experience across AI automation and MERN development."
-          description="Hands-on work building intelligent automation systems, computer vision ideas, AI agents, REST APIs, and responsive full-stack applications."
-        />
+    <section id="experience" className="relative py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-6">
+        <AnimatedSection>
+          <SectionHeading
+            eyebrow="Experience"
+            title="Where I've Worked"
+            description="My industry experience across Business Analysis, Data Science, and Generative AI."
+          />
+        </AnimatedSection>
 
-        <div className="relative mx-auto max-w-4xl">
-          <div className="relative">
-            <motion.div
-              className="absolute left-4 top-0 hidden w-px origin-top bg-gradient-to-b from-sky-200 via-violet-200 to-cyan-200 sm:block"
-              initial={{ scaleY: 0 }}
-              whileInView={{ scaleY: 1 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              style={{ height: "100%" }}
-            />
-            <div className="space-y-6">
-              {experiences.map((experience, index) => (
-                <motion.article
-                  key={experience.company}
-                  className="premium-card relative rounded-lg p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lift sm:ml-14"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ delay: index * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <span className="absolute -left-[4.45rem] top-7 hidden size-9 place-items-center rounded-full border border-white bg-white text-indigo-accent shadow-soft sm:grid">
-                    <BriefcaseBusiness className="size-5" />
-                  </span>
+        <div className="relative mt-14">
+          <div className="absolute left-4 top-0 hidden h-full w-px bg-border md:block" />
 
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="space-y-10">
+            {experiences.map((experience, index) => (
+              <motion.article
+                key={`${experience.company}-${experience.role}`}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="relative md:pl-14"
+              >
+                <div className="absolute left-0 top-1 hidden h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-primary md:flex">
+                  <BriefcaseBusiness size={16} />
+                </div>
+
+                <div className="rounded-2xl border border-border/60 bg-card/50 p-6 backdrop-blur-sm sm:p-8">
+                  <div className="flex flex-col justify-between gap-3 md:flex-row">
                     <div>
-                      <Badge tone="cyan">{experience.period}</Badge>
-                      <h3 className="mt-4 text-2xl font-semibold text-ink">
-                        {experience.role}
-                      </h3>
-                      <p className="mt-1 text-base font-semibold text-slate-600">
+                      <p className="text-sm font-medium text-primary">
                         {experience.company}
                       </p>
+                      <h3 className="mt-1 text-xl font-semibold">
+                        {experience.role}
+                      </h3>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        {experience.location}
+                      </p>
                     </div>
-                    <span className="inline-flex items-center gap-2 text-sm font-medium text-muted">
-                      <MapPin className="size-4" />
-                      {experience.location}
+
+                    <span className="text-sm text-muted-foreground">
+                      {experience.period}
                     </span>
                   </div>
 
-                  <p className="mt-5 text-sm leading-7 text-slate-600">
+                  <p className="mt-5 leading-7 text-muted-foreground">
                     {experience.summary}
                   </p>
 
-                  <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                  <ul className="mt-6 space-y-3">
                     {experience.highlights.map((highlight) => (
-                      <div
+                      <li
                         key={highlight}
-                        className="rounded-lg border border-slate-200/80 bg-white/64 p-4 text-sm leading-6 text-slate-600 transition duration-300 hover:border-indigo-accent/20 hover:bg-white"
+                        className="flex gap-3 text-sm leading-6 text-muted-foreground"
                       >
-                        {highlight}
-                      </div>
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                        <span>{highlight}</span>
+                      </li>
                     ))}
-                  </div>
-                </motion.article>
-              ))}
-            </div>
+                  </ul>
+                </div>
+              </motion.article>
+            ))}
           </div>
         </div>
       </div>
-    </AnimatedSection>
+    </section>
   );
 }

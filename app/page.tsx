@@ -5,13 +5,18 @@ import { PageTransition } from "@/components/page-transition";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteHeader } from "@/components/site-header";
 import { SmoothScroller } from "@/components/smooth-scroller";
+
 import { About } from "@/components/sections/about";
+import { Achievements } from "@/components/sections/achievements";
+import { Certifications } from "@/components/sections/certifications";
+import { Education } from "@/components/sections/education";
 import { Contact } from "@/components/sections/contact";
 import { Experience } from "@/components/sections/experience";
 import { Footer } from "@/components/sections/footer";
 import { Hero } from "@/components/sections/hero";
 import { Projects } from "@/components/sections/projects";
 import { Skills } from "@/components/sections/skills";
+
 import { contact, projects } from "@/data/portfolio";
 
 const structuredData = {
@@ -20,20 +25,17 @@ const structuredData = {
   name: contact.name,
   email: contact.email,
   address: contact.location,
-  jobTitle: "AI Engineer",
+  jobTitle: "AI & Data Science Undergraduate",
   sameAs: [contact.github, contact.linkedin],
   knowsAbout: [
     "Artificial Intelligence",
-    "Computer Vision",
-    "Agentic AI",
+    "Data Science",
     "Machine Learning",
-    "AI Automation",
-    "Backend Engineering",
+    "Generative AI",
+    "Data Analytics",
+    "Natural Language Processing",
+    "Business Analysis",
   ],
-  worksFor: {
-    "@type": "Organization",
-    name: "Texa Innovates",
-  },
   subjectOf: projects.map((project) => ({
     "@type": "CreativeWork",
     name: project.title,
@@ -47,23 +49,43 @@ export default function Home() {
       <script
         type="application/ld+json"
         suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData),
+        }}
       />
+
       <SmoothScroller />
+
       <ScrollProgress />
+
       <BackgroundEffects />
+
       <CustomCursor />
+
       <MouseGlow />
+
       <SiteHeader />
+
       <PageTransition>
         <main>
           <Hero />
+
           <About />
+          <Education />
+
           <Skills />
+
           <Experience />
+
           <Projects />
+
+          <Certifications />
+
+          <Achievements />
+
           <Contact />
         </main>
+
         <Footer />
       </PageTransition>
     </>
